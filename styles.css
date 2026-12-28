@@ -391,3 +391,15 @@ html{scrollbar-gutter:stable}
 .lf-photo.lf-logo{background:#0f3d24 url(images/logo.png) 50% 50%/80% auto no-repeat}
 .wsub{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--gold);letter-spacing:.06em;font-size:26px;margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .wsub:first-of-type{margin-top:8px}
+
+/* roster: centered rows (lone cards sit in the middle) */
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.crew .slot{flex:0 0 calc((100% - 66px)/4)}
+@media (max-width:900px){.crew .slot{flex-basis:calc((100% - 44px)/3)}}
+@media (max-width:640px){.crew{gap:14px}.crew .slot{flex-basis:calc((100% - 14px)/2)}}
+/* mobile bartender rail */
+@media (max-width:640px){
+  .crew.rail{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -5vw;padding:0 5vw 6px;scroll-padding:0 5vw}
+  .crew.rail::-webkit-scrollbar{display:none}
+  .crew.rail .slot{flex:0 0 64%;scroll-snap-align:start}
+}

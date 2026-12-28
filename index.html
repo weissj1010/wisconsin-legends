@@ -253,9 +253,26 @@ setTimeout(end,9000);})();
   tabs.forEach(function(t){t.addEventListener("click",function(){
     if(t.dataset.g===cur)return;cur=t.dataset.g;
     tabs.forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
-    show(cur,false);
+    show(cur,false);rail();
   })});
-  show(cur,true);
+  /* mobile: bartenders become a swipeable rail that auto-rotates */
+  var mq=matchMedia("(max-width:640px)"),timer=null,paused=0;
+  function step(){
+    if(Date.now()<paused)return;
+    var c=root.querySelector(".slot:not([hidden])");if(!c)return;
+    var w=c.offsetWidth+parseFloat(getComputedStyle(root).columnGap||14);
+    if(root.scrollLeft+root.clientWidth>=root.scrollWidth-4)root.scrollTo({left:0,behavior:"smooth"});
+    else root.scrollBy({left:w,behavior:"smooth"});
+  }
+  function rail(){
+    var on=mq.matches&&cur==="playmakers";
+    root.classList.toggle("rail",on);
+    clearInterval(timer);timer=null;
+    if(on){root.scrollLeft=0;timer=setInterval(step,2600)}
+  }
+  ["touchstart","pointerdown","wheel"].forEach(function(e){root.addEventListener(e,function(){paused=Date.now()+6000},{passive:true})});
+  (mq.addEventListener?mq.addEventListener("change",rail):mq.addListener(rail));
+  show(cur,true);rail();
 })();
 </script>
 <script>(function(){var n=document.querySelector(".topbar");function f(){document.documentElement.style.setProperty("--navh",n.offsetHeight+"px")}f();addEventListener("resize",f)})();</script>
