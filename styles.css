@@ -397,9 +397,13 @@ html{scrollbar-gutter:stable}
 .crew .slot{flex:0 0 calc((100% - 66px)/4)}
 @media (max-width:900px){.crew .slot{flex-basis:calc((100% - 44px)/3)}}
 @media (max-width:640px){.crew{gap:14px}.crew .slot{flex-basis:calc((100% - 14px)/2)}}
-/* mobile bartender rail */
+/* mobile bartender marquee (continuous loop) */
+.marquee{display:none}
 @media (max-width:640px){
-  .crew.rail{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -5vw;padding:0 5vw 6px;scroll-padding:0 5vw}
-  .crew.rail::-webkit-scrollbar{display:none}
-  .crew.rail .slot{flex:0 0 64%;scroll-snap-align:start}
+  .crew.rail-hide{display:none}
+  .marquee{display:block;overflow:hidden;margin:0 -5vw;padding-bottom:6px}
+  .mq-track{display:flex;width:max-content;animation:mq linear infinite}
+  .mq-card{flex:none;width:62vw;margin-right:14px;aspect-ratio:600/840}
+  .mq-card img{width:100%;height:100%;display:block}
 }
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
