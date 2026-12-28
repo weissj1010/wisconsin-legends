@@ -156,7 +156,7 @@ footer .btn-line:hover{background:rgba(11,42,30,.1)}
 .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 32px}
 .sides .item{padding:10px 0}
 .fine-print{color:var(--muted);font-size:14px;letter-spacing:.06em;margin-top:18px}
-.cta-band{background:var(--gold);color:var(--ink);text-align:center;padding:70px 5%}
+.cta-band{background:linear-gradient(rgba(245,194,66,.86),rgba(245,194,66,.86)),url(images/crowd.jpg) 50% 45%/cover;color:var(--ink);text-align:center;padding:70px 5%}
 .cta-band h2{font-size:clamp(44px,6vw,80px);margin-bottom:16px}
 .cta-band p{margin:0 0 24px;font-size:19px;font-weight:500}
 @media (max-width:640px){.msec{padding:56px 0}.msec-head img{width:100%;height:180px}}
